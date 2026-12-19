@@ -1,0 +1,16 @@
+# Hält das Supabase-Projekt (Free-Plan) wach: Ohne Datenbankzugriffe pausiert Supabase nach ca. 7 Tagen.
+# Ruft alle 3 Tage die öffentliche Funktion gm_ping auf (liefert nur die Anzahl der Karten, keine Daten).
+name: Supabase wach halten
+on:
+  schedule:
+    - cron: "17 6 */3 * *"
+  workflow_dispatch:
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping
+        run: |
+          curl -sS -f -X POST "https://ofcxwfleflwrfcuqscdg.supabase.co/rest/v1/rpc/gm_ping" \
+            -H "apikey: sb_publishable_MU5yatFMkOrxqi5P4X8YJQ_RCU8BCpr" \
+            -H "Content-Type: application/json" -d "{}"
