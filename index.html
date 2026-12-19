@@ -109,6 +109,16 @@ a.station .btn{color:#fff}
 a.btn{text-decoration:none}
 .app p{margin:4px 0 8px}
 </style>
+<meta name="color-scheme" content="light dark">
+<script>/*BS1-DARKMODE*/try{var t=localStorage.getItem("lernfit_thema")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.dataset.theme=t;}catch(e){}function themaWechseln(){var d=document.documentElement,t=d.dataset.theme==="dark"?"light":"dark";d.dataset.theme=t;try{localStorage.setItem("lernfit_thema",t)}catch(e){}document.querySelectorAll(".themaknopf").forEach(function(b){b.textContent=t==="dark"?"☀️ Hell":"🌙 Dunkel"})}document.addEventListener("DOMContentLoaded",function(){var t=document.documentElement.dataset.theme;document.querySelectorAll(".themaknopf").forEach(function(b){b.textContent=t==="dark"?"☀️ Hell":"🌙 Dunkel"})});</script>
+<style>
+/* BS1-DARKMODE */
+html[data-theme=dark]{color-scheme:dark;--schule-hell:#192c3a;--rot-hell:#351b18;--grau:#e4e5e7;--linie:#383a3d;--bg:#222224;--gruen-hell:#233324;--gelb-hell:#3c3417;--blau-hell:#192c3a}
+html[data-theme=dark] body{background-color:#121418;color:#e6e8eb}
+html[data-theme=dark] body{color:#e4e5e7}html[data-theme=dark] header{background:#1c1c1c}html[data-theme=dark] header .ober{color:#75abe9}html[data-theme=dark] nav{background:#1c1c1c}html[data-theme=dark] nav button{background:#1c1c1c}html[data-theme=dark] h2{color:#75abe9}html[data-theme=dark] .karte{background:#1c1c1c}html[data-theme=dark] .alltag{background:#2a3320}html[data-theme=dark] .alltag details{background:#1c1c1c}html[data-theme=dark] .merke{background:#252829}html[data-theme=dark] .station{background:#1c1c1c}html[data-theme=dark] .station.zu{background:#212121}html[data-theme=dark] .station p{color:#e4e5e7}html[data-theme=dark] .station .nr{color:#75abe9}html[data-theme=dark] .balken{background:#2b2b2b}html[data-theme=dark] .status{color:#e4e5e7}html[data-theme=dark] .badge{background:#2b2b2b}html[data-theme=dark] .btn.zweit{background:#1c1c1c;color:#75abe9}html[data-theme=dark] .seite{background:#1c1c1c}html[data-theme=dark] .fach span{background:#2b2b2b}html[data-theme=dark] .optionen label{background:#1c1c1c}html[data-theme=dark] .optionen label:hover{background:#212121}html[data-theme=dark] input[type=text],html[data-theme=dark] select{border:1px solid #5c5c5c}html[data-theme=dark] .fortschritt{color:#e4e5e7}html[data-theme=dark] th{background:#252829}html[data-theme=dark] .klein{color:#e4e5e7}html[data-theme=dark] footer{color:#e4e5e7}html[data-theme=dark] .formel{background:#1c1c1c}html[data-theme=dark] .anzeige div{background:#252829}html[data-theme=dark] .szene{background:#1c1c1c}html[data-theme=dark] a.station h3{color:#75abe9}
+html[data-theme=dark] input,html[data-theme=dark] select,html[data-theme=dark] textarea{background-color:#1c1f25;color:#e6e8eb;border-color:#59606b}html[data-theme=dark] input::placeholder{color:#7d838c}html[data-theme=dark] a{color:#90caf9}html[data-theme=dark] main svg:not(.icon):not([width="16"]):not([width="20"]):not([width="24"]),html[data-theme=dark] canvas{background-color:#fff;border-radius:6px;filter:brightness(.92)}html[data-theme=dark] header img,html[data-theme=dark] header .logo{background:#fff;border-radius:8px;padding:3px 6px}html[data-theme=dark] header .logo svg{background:none;filter:none}
+.themaknopf{border:1px solid rgba(128,128,128,.55);background:transparent;color:inherit;border-radius:18px;padding:6px 12px;cursor:pointer;font-size:14px;white-space:nowrap}header .themaknopf{margin-left:auto}.themaknopf.schwebend{position:fixed;top:8px;right:10px;z-index:99;background:rgba(255,255,255,.92);color:#202124}html[data-theme=dark] .themaknopf.schwebend{background:rgba(28,31,37,.92);color:#e6e8eb}@media print{.themaknopf{display:none}}
+</style>
 </head>
 <body>
 <header>
@@ -118,7 +128,7 @@ a.btn{text-decoration:none}
     <div class="ober">EIE 12 · Informationselektroniker · Staatliche Berufsschule 1 Bayreuth</div>
     <h1>Deine Lern-Apps für die 12. Klasse</h1>
   </div>
-</header>
+<button type="button" class="themaknopf" onclick="themaWechseln()" title="Hell/Dunkel umschalten">🌙 Dunkel</button></header>
 <main id="app">
  <div class="karte">
   <h2>Willkommen!</h2>
@@ -138,7 +148,10 @@ a.btn{text-decoration:none}
 const APPS = [
  {icon:"🔥", fach:"Gebäude- und Sicherheitstechnik", kurz:"Lernsituation GuS 01", lf:"LF 9 · Anwenderspezifische Systeme auswählen und integrieren",
   text:"Brandmeldeanlage im Kunsthaus: Lernlandkarte mit Gruppenpuzzle und Stationen …", url:"https://bs1-et.github.io/EIE12-GuS-01-BMA-Kunsthaus/", speicher:""},
-  {icon:"➕", fach:"Weitere Apps folgen", kurz:"", lf:"", text:"Hier kommen später weitere Einheiten dazu (EMA, GMA, Kommunikationstechnik).", url:"", speicher:""}
+  {icon:"🚨", fach:"Gebäude- und Sicherheitstechnik", kurz:"Lernfit GuS", lf:"LF 9 · Anwenderspezifische Systeme auswählen und integrieren",
+  text:"Prüfungsfit in GuS: Einbruchmeldeanlagen mit Karteikarten, Quiz und Rechentrainer – weitere Themen folgen.", url:"https://bs1-et.github.io/EIE12-GuS-Lernfit/", speicher:"lernfit_eie12_gus_v1"},
+  {icon:"📡", fach:"Übertragungs- und Kommunikationstechnik", kurz:"Lernfit ÜuK", lf:"LF 11 · Kommunikationssysteme planen und realisieren",
+  text:"Antennentechnik: Frequenzen, Pegelrechnung, Koaxkabel, Dosen, Verteiler, Netzstrukturen – mit Rechentrainern.", url:"https://bs1-et.github.io/EIE12-UeK-Lernfit/", speicher:"lernfit_eie12_uek_v1"}
 ];
 function fortschritt(key){
  try{ const s=JSON.parse(localStorage.getItem(key)); if(!s||!s.quiz) return null;
