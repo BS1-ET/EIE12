@@ -170,6 +170,9 @@ html[data-theme=dark] body{color:#e4e5e7}html[data-theme=dark] header{background
 html[data-theme=dark] input,html[data-theme=dark] select,html[data-theme=dark] textarea{background-color:#1c1f25;color:#e6e8eb;border-color:#59606b}html[data-theme=dark] input::placeholder{color:#7d838c}html[data-theme=dark] a{color:#90caf9}html[data-theme=dark] main svg:not(.icon):not([width="16"]):not([width="20"]):not([width="24"]),html[data-theme=dark] canvas{background-color:#fff;border-radius:6px;filter:brightness(.92)}html[data-theme=dark] header img,html[data-theme=dark] header .logo{background:#fff;border-radius:8px;padding:3px 6px}html[data-theme=dark] header .logo svg{background:none;filter:none}
 .themaknopf{border:1px solid rgba(128,128,128,.55);background:transparent;color:inherit;border-radius:18px;padding:6px 12px;cursor:pointer;font-size:14px;white-space:nowrap}header .themaknopf{margin-left:auto}.themaknopf.schwebend{position:fixed;top:8px;right:10px;z-index:99;background:rgba(255,255,255,.92);color:#202124}html[data-theme=dark] .themaknopf.schwebend{background:rgba(28,31,37,.92);color:#e6e8eb}@media print{.themaknopf{display:none}}
 header .logospalte{display:flex;flex-direction:column;align-items:center;gap:4px;border-right:1px solid var(--linie);padding-right:14px;flex-shrink:0}header .logospalte .logo{border-right:none;padding-right:0}header .logospalte .themaknopf{margin:0;padding:2px 10px;font-size:12px;line-height:1.4}@media(max-width:600px){header{padding:6px 10px;gap:10px}header .logospalte{padding-right:10px}header .logospalte .logo img{max-width:96px;height:auto}header .logospalte .themaknopf{padding:1px 8px;font-size:14px}header .logospalte .themaknopf .tt{display:none}header .ober{font-size:10px}header h1{font-size:15px}}html[data-theme=dark] header .logospalte .logo{background:#fff;border-radius:8px;padding:3px 6px}
+[hidden]{display:none!important}
+#faecher,#fachSeite .raster{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+#faecher h3,#fachSeite h3{overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -183,25 +186,27 @@ header .logospalte{display:flex;flex-direction:column;align-items:center;gap:4px
 </header>
 <div id="gmleiste"></div>
 <main id="app">
- <div class="karte">
+ <div id="fachSeite" hidden></div>
+ <div class="karte start">
   <h2>Willkommen!</h2>
   <p>Hier findest du die Lernseiten für deine Fächer in der 12. Klasse. Wähle eine Einheit aus. Tests sind bestanden ab 80&nbsp;%.</p>
   <p class="klein">Tipp: Speichere dir diese Seite als Lesezeichen oder auf dem Startbildschirm deines Tablets.</p>
  </div>
- <div class="raster" id="apps"></div>
- <div class="karte">
+ <h3 class="start" style="color:var(--schule);margin:18px 0 8px">📂 Lernsituationen nach Fach</h3>
+ <div class="raster start" id="faecher"></div>
+ <h3 class="start" style="color:var(--schule);margin:18px 0 8px">🎯 Lernfit-Apps zum Üben</h3>
+ <div class="raster start" id="apps"></div>
+ <div class="karte start">
   <h3>📚 Methoden der BS1</h3>
   <p>Brainstorming, Mindmap, Plakat, Präsentation, Reziprokes Lesen, Teamarbeit, Feedback und Selbstreflexion – kurz erklärt.</p>
   <a class="btn zweit" href="https://bs1-et.github.io/BS1-Methoden/">Zu den Methodenblättern →</a>
  </div>
- <div id="arenaBox"></div>
+ <div id="arenaBox" class="start"></div>
  <div class="hinweis">Dein Lernfortschritt wird nur in diesem Browser auf deinem Gerät gespeichert. Für Rangliste und Klassen-Akku werden nur dein <b>Pseudonym</b>, deine Volt, dein Rang und die Zahl deiner Lerntage pro Woche übertragen – kein Name. Gib nirgends deinen Namen oder persönliche Daten ein.</div>
 </main>
 <footer><span>EIE 12 · Lern-Apps der Staatlichen Berufsschule 1 Bayreuth</span><span>index.html</span></footer>
 <script>
 const APPS = [
- {icon:"🔥", fach:"Gebäude- und Sicherheitstechnik", kurz:"Lernsituation GuS 01", lf:"LF 9 · Anwenderspezifische Systeme auswählen und integrieren",
-  text:"Brandmeldeanlage im Kunsthaus: Lernlandkarte mit Gruppenpuzzle und Stationen …", url:"https://bs1-et.github.io/EIE12-GuS-01-BMA-Kunsthaus/", speicher:""},
   {icon:"🧯", fach:"Gebäude- und Sicherheitstechnik", kurz:"Lernfit GuS", lf:"LF 9 · Anwenderspezifische Systeme auswählen und integrieren",
   text:"Thema 1 Brandmeldeanlagen mit Melder-Labor, Projektierungs-, Ringbus- und Akku-Trainer · Thema 2 Einbruchmeldeanlagen folgt – Karteikarten, Quiz und Abschlusstests.", url:"https://bs1-et.github.io/EIE12-GuS-Lernfit/", speicher:"lernfit_eie12_gus_v1"},
   {icon:"📡", fach:"Übertragungs- und Kommunikationstechnik", kurz:"Lernfit ÜuK", lf:"LF 11 · Kommunikationssysteme planen und realisieren",
@@ -219,6 +224,34 @@ document.getElementById("apps").innerHTML = APPS.map(a=>{
   <div class="status">${f?`Quizze bestanden: ${f.bestanden} von ${f.versucht} begonnenen`:"Noch nicht begonnen"}</div>
   <span class="btn">App öffnen →</span></div></div></a>`;
 }).join("");
+
+/* ===== Fächer mit ihren Lernsituationen (Zwischenseiten #gus, #uek) ===== */
+const FAECHER = {
+ gus:{icon:"🔥", fach:"Gebäude- und Sicherheitstechnik", lf:"LF 9 · Anwenderspezifische Systeme auswählen und integrieren",
+  ls:[{kurz:"Lernsituation GuS 01", titel:"Brandmeldeanlage im Kunsthaus am Roten Main", text:"Lernlandkarte mit Gruppenpuzzle und Stationen – vom Kundenauftrag bis zur Übergabe.", url:"https://bs1-et.github.io/EIE12-GuS-01-BMA-Kunsthaus/"},
+       {kurz:"Lernsituation GuS 02", titel:"Einbruchmeldeanlage für die Augenoptik Sommerfeld", text:"Auftragsmappe mit Leittext – Eingangscheck, fünf Lernsituationen mit Tests. Auch zum Üben und Wiederholen.", url:"https://bs1-et.github.io/EIE12-GuS-02-EMA-Optiker/"}],
+  folgt:"Die Lernsituation zu Gefahrenmeldeanlagen folgt."},
+ uek:{icon:"📡", fach:"Übertragungs- und Kommunikationstechnik", lf:"LF 11 · Kommunikationssysteme planen und realisieren",
+  ls:[], folgt:"Die Lernsituationen zur Übertragungs- und Kommunikationstechnik erscheinen hier, sobald sie im Unterricht beginnen. Zum Üben: Lernfit ÜuK."}
+};
+document.getElementById("faecher").innerHTML = Object.entries(FAECHER).map(([k,f])=>`<a class="station" href="#${k}"><div class="app"><div class="icon">${f.icon}</div><div>
+  <div class="nr">Lernsituationen</div><h3>${f.fach}</h3><p class="klein">${f.lf}</p>
+  <p>${f.ls.length?f.ls.length+(f.ls.length===1?" Lernsituation":" Lernsituationen"):"Lernsituationen folgen"}</p>
+  <span class="btn">Auswahl öffnen →</span></div></div></a>`).join("");
+function fachAnzeigen(){
+ const k=location.hash.slice(1), f=FAECHER[k], box=document.getElementById("fachSeite");
+ document.querySelectorAll(".start").forEach(e=>e.hidden=!!f);
+ box.hidden=!f;
+ if(!f){ return; }
+ box.innerHTML=`<div class="karte"><a class="btn zweit" href="#">← Übersicht EIE 12</a>
+  <h2 style="margin-top:12px">${f.icon} ${f.fach}</h2><p class="klein">${f.lf}</p>
+  <p>Wähle die Lernsituation, an der deine Klasse gerade arbeitet.</p></div>
+  <div class="raster">${f.ls.map(l=>`<a class="station" href="${l.url}"><div class="app"><div class="icon">${f.icon}</div><div>
+   <div class="nr">${l.kurz}</div><h3>${l.titel}</h3><p>${l.text}</p><span class="btn">Lernsituation öffnen →</span></div></div></a>`).join("")}
+   <div class="station zu"><div class="app"><div class="icon">⏳</div><div><h3>Weitere folgen</h3><p>${f.folgt}</p></div></div></div></div>`;
+ window.scrollTo(0,0);
+}
+window.addEventListener("hashchange",fachAnzeigen); fachAnzeigen();
 
 /* ===== Gaming (gemeinsames Konto aller EIE-12-Apps) ===== */
 const $ = s => document.querySelector(s);
