@@ -211,7 +211,9 @@ const APPS = [
   {icon:"🧯", fach:"Gebäude- und Sicherheitstechnik", kurz:"Lernfit GuS", lf:"LF 9 · Anwenderspezifische Systeme auswählen und integrieren",
   text:"Thema 1 Brandmeldeanlagen mit Melder-Labor, Projektierungs-, Ringbus- und Akku-Trainer · Thema 2 Einbruchmeldeanlagen folgt – Karteikarten, Quiz und Abschlusstests.", url:"https://bs1-et.github.io/EIE12-GuS-Lernfit/", speicher:"lernfit_eie12_gus_v1"},
   {icon:"📡", fach:"Übertragungs- und Kommunikationstechnik", kurz:"Lernfit ÜuK", lf:"LF 11 · Kommunikationssysteme planen und realisieren",
-  text:"Antennentechnik: Frequenzen, Pegelrechnung, Koaxkabel, Dosen, Verteiler, Netzstrukturen – mit Rechentrainern.", url:"https://bs1-et.github.io/EIE12-UeK-Lernfit/", speicher:"lernfit_eie12_uek_v1"}
+  text:"Antennentechnik: Frequenzen, Pegelrechnung, Koaxkabel, Dosen, Verteiler, Netzstrukturen – mit Rechentrainern.", url:"https://bs1-et.github.io/EIE12-UeK-Lernfit/", speicher:"lernfit_eie12_uek_v1"},
+  {icon:"📟", fach:"Gerätebedienung KWS VAROS 106", kurz:"Anleitung", lf:"LF 11 · Übertragungs- und Kommunikationstechnik",
+  text:"Antennenmessgerät Schritt für Schritt bedienen: DVB-S/S2 und DVB-C messen, Anzeige lesen und bewerten. Im freien Modus probierst du das Gerät selbst aus.", url:"https://bs1-et.github.io/EIE-UeK-KWS-VAROS106/geraete.html", speicher:"", anl:1}
 ];
 function fortschritt(key){
  try{ const s=JSON.parse(localStorage.getItem(key)); if(!s||!s.quiz) return null;
@@ -222,8 +224,8 @@ document.getElementById("apps").innerHTML = APPS.map(a=>{
  const f=fortschritt(a.speicher);
  return `<a class="station" href="${a.url}"><div class="app"><div class="icon">${a.icon}</div><div>
   <div class="nr">${a.kurz}</div><h3>${a.fach}</h3><p class="klein">${a.lf}</p><p>${a.text}</p>
-  <div class="status">${f?`Quizze bestanden: ${f.bestanden} von ${f.versucht} begonnenen`:"Noch nicht begonnen"}</div>
-  <span class="btn">App öffnen →</span></div></div></a>`;
+  <div class="status">${a.anl?"":f?`Quizze bestanden: ${f.bestanden} von ${f.versucht} begonnenen`:"Noch nicht begonnen"}</div>
+  <span class="btn">${a.anl?"Anleitung":"App"} öffnen →</span></div></div></a>`;
 }).join("");
 
 /* ===== Fächer mit ihren Lernsituationen (Zwischenseiten #gus, #uek) ===== */
