@@ -244,11 +244,19 @@ const FAECHER = {
       {kurz:"Lernsituation UeK 06", titel:"Abschlussprojekt: Empfangsanlage für das Haus der Vereine", text:"Projektmappe: Auftrag klären, planen, einmessen, übergeben und präsentieren.", url:"https://bs1-et.github.io/EIE12-UeK-06-Projekt-Vereinshaus/", nurLehrer:true}],
   folgt:"Die Lernsituationen zur Übertragungs- und Kommunikationstechnik erscheinen hier, sobald sie im Unterricht beginnen. Zum Üben: Lernfit ÜuK."}
 };
-Object.values(FAECHER).forEach(f=>{f.ls=f.ls.filter(l=>!l.nurLehrer||LEHRER);});
+/* Freigaben der Schaltseite: Server > zuletzt geladener Stand > Vorgabe im Code */
+let FREIGABE={}; try{FREIGABE=JSON.parse(localStorage.getItem("bs1-frei-eie12"))||{}}catch(e){}
+function freigabeLaden(danach){fetch("https://ofcxwfleflwrfcuqscdg.supabase.co/rest/v1/rpc/bs1_frei_lesen",{method:"POST",headers:{apikey:"sb_publishable_MU5yatFMkOrxqi5P4X8YJQ_RCU8BCpr","Content-Type":"application/json"},body:JSON.stringify({p_klasse:"eie12"})})
+ .then(r=>{if(!r.ok)throw 0;return r.json()}).then(m=>{FREIGABE=m;try{localStorage.setItem("bs1-frei-eie12",JSON.stringify(m))}catch(e){} danach();}).catch(()=>{});}
+Object.values(FAECHER).forEach(f=>{f.alle=f.ls;});
+function faecherZeichnen(){
+Object.values(FAECHER).forEach(f=>{f.alle.forEach(l=>{const v=FREIGABE[l.url.split("/").filter(Boolean).pop()];if(l.vorgabe===undefined)l.vorgabe=!!l.nurLehrer;l.nurLehrer=typeof v==="boolean"?!v:l.vorgabe;});f.ls=f.alle.filter(l=>!l.nurLehrer||LEHRER);});
 document.getElementById("faecher").innerHTML = Object.entries(FAECHER).map(([k,f])=>`<a class="station" href="#${k}"><div class="app"><div class="icon">${f.icon}</div><div>
   <div class="nr">Lernsituationen</div><h3>${f.fach}</h3><p class="klein">${f.lf}</p>
   <p>${f.ls.length?f.ls.length+(f.ls.length===1?" Lernsituation":" Lernsituationen"):"Lernsituationen folgen"}</p>
   <span class="btn">Auswahl öffnen →</span></div></div></a>`).join("");
+}
+faecherZeichnen();
 function fachAnzeigen(){
  const k=location.hash.slice(1), f=FAECHER[k], box=document.getElementById("fachSeite");
  document.querySelectorAll(".start").forEach(e=>e.hidden=!!f);
@@ -263,6 +271,7 @@ function fachAnzeigen(){
  window.scrollTo(0,0);
 }
 window.addEventListener("hashchange",fachAnzeigen); fachAnzeigen();
+freigabeLaden(()=>{faecherZeichnen(); if(FAECHER[location.hash.slice(1)]) fachAnzeigen();});
 
 /* ===== Gaming (gemeinsames Konto aller EIE-12-Apps) ===== */
 const $ = s => document.querySelector(s);
