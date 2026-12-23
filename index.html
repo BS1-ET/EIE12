@@ -226,13 +226,18 @@ document.getElementById("apps").innerHTML = APPS.map(a=>{
 }).join("");
 
 /* ===== Fächer mit ihren Lernsituationen (Zwischenseiten #gus, #uek) ===== */
+/* Lehrermodus: EIE12/?L1 an, ?L0 aus (gilt auch für gesperrte Mappen). Einträge mit nurLehrer:true sieht die Klasse nicht. */
+const LEHRER=(()=>{const q=location.search;let l=/[?&]L1\b/.test(q);try{if(l)localStorage.setItem("bs1-lehrer","1");if(/[?&]L0\b/.test(q))localStorage.removeItem("bs1-lehrer");l=l||localStorage.getItem("bs1-lehrer")==="1";}catch(e){}return l;})();
 const FAECHER = {
  gus:{icon:"🔥", fach:"Gebäude- und Sicherheitstechnik", lf:"LF 9 · Anwenderspezifische Systeme auswählen und integrieren",
   ls:[{kurz:"Lernsituation GuS 01", titel:"Brandmeldeanlage im Kunsthaus am Roten Main", text:"Lernlandkarte mit Gruppenpuzzle und Stationen – vom Kundenauftrag bis zur Übergabe.", url:"https://bs1-et.github.io/EIE12-GuS-01-BMA-Kunsthaus/"}],
   folgt:"Weitere Lernsituationen (Einbruch- und Gefahrenmeldeanlagen) folgen."},
  uek:{icon:"📡", fach:"Übertragungs- und Kommunikationstechnik", lf:"LF 11 · Kommunikationssysteme planen und realisieren",
-  ls:[], folgt:"Die Lernsituationen zur Übertragungs- und Kommunikationstechnik erscheinen hier, sobald sie im Unterricht beginnen. Zum Üben: Lernfit ÜuK."}
+  ls:[{kurz:"Lernsituation UeK 01", titel:"Satellitenempfang für Familie Wagner", text:"Signalweg-Mappe DVB-S: beraten, planen, messen und übergeben.", url:"https://bs1-et.github.io/EIE12-UeK-01-DVBS-Wagner/", nurLehrer:true},
+      {kurz:"Lernsituation UeK 02", titel:"Störung im Wohnhaus Lindenweg 8", text:"Service-Mappe DVB-C: Störungen eingrenzen, Hausnetz planen, Fehler finden.", url:"https://bs1-et.github.io/EIE12-UeK-02-DVBC-Lindenweg/", nurLehrer:true}],
+  folgt:"Die Lernsituationen zur Übertragungs- und Kommunikationstechnik erscheinen hier, sobald sie im Unterricht beginnen. Zum Üben: Lernfit ÜuK."}
 };
+Object.values(FAECHER).forEach(f=>{f.ls=f.ls.filter(l=>!l.nurLehrer||LEHRER);});
 document.getElementById("faecher").innerHTML = Object.entries(FAECHER).map(([k,f])=>`<a class="station" href="#${k}"><div class="app"><div class="icon">${f.icon}</div><div>
   <div class="nr">Lernsituationen</div><h3>${f.fach}</h3><p class="klein">${f.lf}</p>
   <p>${f.ls.length?f.ls.length+(f.ls.length===1?" Lernsituation":" Lernsituationen"):"Lernsituationen folgen"}</p>
@@ -246,7 +251,7 @@ function fachAnzeigen(){
   <h2 style="margin-top:12px">${f.icon} ${f.fach}</h2><p class="klein">${f.lf}</p>
   <p>Wähle die Lernsituation, an der deine Klasse gerade arbeitet.</p></div>
   <div class="raster">${f.ls.map(l=>`<a class="station" href="${l.url}"><div class="app"><div class="icon">${f.icon}</div><div>
-   <div class="nr">${l.kurz}</div><h3>${l.titel}</h3><p>${l.text}</p><span class="btn">Lernsituation öffnen →</span></div></div></a>`).join("")}
+   <div class="nr">${l.kurz}${l.nurLehrer?" · 🔒 nur Lehrermodus":""}</div><h3>${l.titel}</h3><p>${l.text}</p><span class="btn">Lernsituation öffnen →</span></div></div></a>`).join("")}
    <div class="station zu"><div class="app"><div class="icon">⏳</div><div><h3>Weitere folgen</h3><p>${f.folgt}</p></div></div></div></div>`;
  window.scrollTo(0,0);
 }
