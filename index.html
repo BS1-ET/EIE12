@@ -236,7 +236,8 @@ const FAECHER = {
  uek:{icon:"📡", fach:"Übertragungs- und Kommunikationstechnik", lf:"LF 11 · Kommunikationssysteme planen und realisieren",
   ls:[{kurz:"Lernsituation UeK 01", titel:"Satellitenempfang für Familie Wagner", text:"Signalweg-Mappe DVB-S: beraten, planen, messen und übergeben.", url:"https://bs1-et.github.io/EIE12-UeK-01-DVBS-Wagner/", nurLehrer:true},
       {kurz:"Lernsituation UeK 02", titel:"Störung im Wohnhaus Lindenweg 8", text:"Service-Mappe DVB-C: Störungen eingrenzen, Hausnetz planen, Fehler finden.", url:"https://bs1-et.github.io/EIE12-UeK-02-DVBC-Lindenweg/", nurLehrer:true},
-      {kurz:"Lernsituation UeK 03", titel:"Kein Bild bei Familie Ziegler", text:"Fallakte DVB-T2 und DAB+: Ursache finden, Antenne einmessen, ehrlich beraten.", url:"https://bs1-et.github.io/EIE12-UeK-03-DVBT-Ziegler/", nurLehrer:true}],
+      {kurz:"Lernsituation UeK 03", titel:"Kein Bild bei Familie Ziegler", text:"Fallakte DVB-T2 und DAB+: Ursache finden, Antenne einmessen, ehrlich beraten.", url:"https://bs1-et.github.io/EIE12-UeK-03-DVBT-Ziegler/", nurLehrer:true},
+      {kurz:"Lernsituation UeK 04", titel:"Fernsehen für die Pension Lerchenhof", text:"Antennen-Lernzirkel mit 10 Stationen: messen, montieren, Fehler finden, Systeme vergleichen.", url:"https://bs1-et.github.io/EIE12-UeK-04-Antennen-Lernzirkel/", nurLehrer:true}],
   folgt:"Die Lernsituationen zur Übertragungs- und Kommunikationstechnik erscheinen hier, sobald sie im Unterricht beginnen. Zum Üben: Lernfit ÜuK."}
 };
 Object.values(FAECHER).forEach(f=>{f.ls=f.ls.filter(l=>!l.nurLehrer||LEHRER);});
