@@ -233,7 +233,8 @@ document.getElementById("apps").innerHTML = APPS.map(a=>{
 const LEHRER=(()=>{const q=location.search;let l=/[?&]L1\b/.test(q);try{if(l)localStorage.setItem("bs1-lehrer","1");if(/[?&]L0\b/.test(q))localStorage.removeItem("bs1-lehrer");l=l||localStorage.getItem("bs1-lehrer")==="1";}catch(e){}return l;})();
 const FAECHER = {
  gus:{icon:"🔥", fach:"Gebäude- und Sicherheitstechnik", lf:"LF 9 · Anwenderspezifische Systeme auswählen und integrieren",
-  ls:[{kurz:"Lernsituation GuS 01", titel:"Brandmeldeanlage im Kunsthaus am Roten Main", text:"Lernlandkarte mit Gruppenpuzzle und Stationen – vom Kundenauftrag bis zur Übergabe.", url:"https://bs1-et.github.io/EIE12-GuS-01-BMA-Kunsthaus/"}],
+  ls:[{kurz:"Lernsituation GuS 01", titel:"Brandmeldeanlage im Kunsthaus am Roten Main", text:"Lernlandkarte mit Gruppenpuzzle und Stationen – vom Kundenauftrag bis zur Übergabe.", url:"https://bs1-et.github.io/EIE12-GuS-01-BMA-Kunsthaus/"},
+      {kurz:"Lernsituation GuS 03", titel:"Campingplatz „Weiherblick“ rüstet nach", text:"Beratungsmappe Gefahrenmeldeanlage: Überfall, Wasser und Gas – beraten, anschließen, übergeben.", url:"https://bs1-et.github.io/EIE12-GuS-03-GMA-Campingplatz/", nurLehrer:true}],
   folgt:"Weitere Lernsituationen (Einbruch- und Gefahrenmeldeanlagen) folgen."},
  uek:{icon:"📡", fach:"Übertragungs- und Kommunikationstechnik", lf:"LF 11 · Kommunikationssysteme planen und realisieren",
   ls:[{kurz:"Lernsituation UeK 01", titel:"Satellitenempfang für Familie Wagner", text:"Signalweg-Mappe DVB-S: beraten, planen, messen und übergeben.", url:"https://bs1-et.github.io/EIE12-UeK-01-DVBS-Wagner/", nurLehrer:true},
